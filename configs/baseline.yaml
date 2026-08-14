@@ -1,0 +1,35 @@
+dataset_root: things-eeg
+eeg_dir: Preprocessed_data_250Hz_whiten
+image_set_dir: Image_set_Resize
+output_dir: results/baseline
+clip_model: openai/clip-vit-base-patch32
+prompt_template: "a photo of a {category}"
+seed: 42
+subjects: ["sub-01", "sub-02", "sub-03", "sub-04", "sub-05", "sub-06", "sub-07", "sub-08", "sub-09", "sub-10"]
+batch_size: 64
+epochs: 50
+learning_rate: 0.0001
+weight_decay: 0.0001
+temperature: 0.07
+learn_temperature: false
+loss: contrastive
+scheduler: cosine
+warmup_epochs: 3
+early_stopping_patience: 8
+num_workers: 0
+amp: true
+validation_category_fraction: 0.1
+random_label_sanity_check: false
+encoder:
+  size: small
+  channels: 63
+  embedding_dim: 512
+  dropout: 0.25
+preprocessing:
+  original_sampling_rate: 250
+  target_sampling_rate: 250
+  time_window_ms: [0, 1000]
+  baseline_window_ms:
+  bandpass_hz: [0.5, 80.0]
+  notch_hz:
+  normalization: train_channel_time_zscore
