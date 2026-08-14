@@ -1,0 +1,38 @@
+dataset_root: things-eeg
+eeg_dir: Preprocessed_data_250Hz_whiten
+image_set_dir: Image_set_Resize
+output_dir: results/smoke
+clip_model: openai/clip-vit-base-patch32
+prompt_template: "a photo of a {category}"
+seed: 42
+subjects: ["sub-01"]
+batch_size: 64
+epochs: 2
+learning_rate: 0.0001
+weight_decay: 0.0001
+temperature: 0.07
+learn_temperature: false
+loss: contrastive
+scheduler: none
+warmup_epochs: 0
+early_stopping_patience: 8
+num_workers: 0
+amp: false
+validation_category_fraction: 0.1
+random_label_sanity_check: false
+max_train_trials: 2048
+max_val_trials: 512
+max_test_trials: 1024
+encoder:
+  size: small
+  channels: 63
+  embedding_dim: 512
+  dropout: 0.25
+preprocessing:
+  original_sampling_rate: 250
+  target_sampling_rate: 250
+  time_window_ms: [0, 1000]
+  baseline_window_ms:
+  bandpass_hz: [0.5, 80.0]
+  notch_hz:
+  normalization: train_channel_time_zscore
